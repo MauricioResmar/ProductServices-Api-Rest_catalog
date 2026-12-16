@@ -1,0 +1,146 @@
+@startuml
+class com.services.ms.product.product_service.ProductServiceApplicationTests {
+~ void contextLoads()
+}
+
+interface com.services.ms.product.product_service.service.ProductService {
+~ ProductResponse findById(Long)
+~ List<ProductResponse> findAll()
+~ List<ProductResponse> findAllByCategoryId(Long)
+~ ProductResponse save(CreateProductRequest)
+~ ProductResponse update(Long,CreateProductRequest)
+~ void deleteById(Long)
+}
+
+class com.services.ms.product.product_service.ProductServiceApplication {
++ {static} void main(String[])
+}
+
+class com.services.ms.product.product_service.model.entity.Product {
+- Long id
+- String name
+- String description
+- BigDecimal price
+- Category category
+- Boolean status
+}
+
+class com.services.ms.product.product_service.mapper.CategoryMapperImpl {
++ CategoryResponse toCategoryResponse(Category)
+}
+
+class com.services.ms.product.product_service.exceptions.CategoryNotFoundException {
+}
+class com.services.ms.product.product_service.model.dto.ErrorResponse {
+- String code
+- HttpStatus status
+- String message
+- List<String> detailMessage
+- LocalDateTime timeStamp
+}
+
+class com.services.ms.product.product_service.model.dto.ProductResponse {
+- Long id
+- String name
+- String description
+- BigDecimal price
+- CategoryResponse category
+- String status
+}
+
+class com.services.ms.product.product_service.exceptions.ProductNotFoundException {
+}
+class com.services.ms.product.product_service.service.ProductServiceImpl {
+- CategoryRepository categoryRepository
+- ProductRepository productRepository
+- ProductMapper productMapper
++ ProductResponse findById(Long)
++ List<ProductResponse> findAll()
++ List<ProductResponse> findAllByCategoryId(Long)
++ ProductResponse save(CreateProductRequest)
++ ProductResponse update(Long,CreateProductRequest)
++ void deleteById(Long)
+}
+
+
+class com.services.ms.product.product_service.model.dto.CreateProductRequest {
+- String name
+- String description
+- BigDecimal price
+- Long categoryId
+}
+
+enum com.services.ms.product.product_service.utils.ErrorCatalog {
++  PRODUCT_NOT_FOUND
++  INVALID_PRODUCT
++  CATEGORY_NOT_FOUND
++  GENERIC_ERROR
+- String code
+- String message
+}
+
+class com.services.ms.product.product_service.controller.GlobalControllerAdvice {
++ ErrorResponse handleProductNotFoundException()
++ ErrorResponse handleCategoryNotFoundException()
++ ErrorResponse handleMethodArgumentNotValidException(MethodArgumentNotValidException)
++ ErrorResponse handleInternalServerError(Exception)
+}
+
+class com.services.ms.product.product_service.mapper.ProductMapperImpl {
+- CategoryMapper categoryMapper
++ ProductResponse toProductResponse(Product)
+}
+
+
+class com.services.ms.product.product_service.controller.ProductController {
+- ProductService productService
++ List<ProductResponse> findAll()
++ ProductResponse findById(Long)
++ List<ProductResponse> findAllByCategoryId(Long)
++ ResponseEntity<ProductResponse> save(CreateProductRequest)
++ ProductResponse update(Long,CreateProductRequest)
++ void deleteById(Long)
+}
+
+
+class com.services.ms.product.product_service.utils.Constants {
++ {static} String ACTIVE_STATUS
++ {static} String INACTIVE_STATUS
+}
+
+interface com.services.ms.product.product_service.repository.CategoryRepository {
+}
+class com.services.ms.product.product_service.model.dto.CategoryResponse {
+- Long id
+- String name
+}
+
+interface com.services.ms.product.product_service.repository.ProductRepository {
+~ List<Product> findAllByCategory(Category)
+}
+
+interface com.services.ms.product.product_service.mapper.CategoryMapper {
+~ CategoryResponse toCategoryResponse(Category)
+}
+
+interface com.services.ms.product.product_service.mapper.ProductMapper {
+~ ProductResponse toProductResponse(Product)
+~ String mapStatus(Product)
+}
+
+class com.services.ms.product.product_service.model.entity.Category {
+- Long id
+- String name
+- String description
+}
+
+
+
+com.services.ms.product.product_service.mapper.CategoryMapper <|.. com.services.ms.product.product_service.mapper.CategoryMapperImpl
+com.services.ms.product.product_service.exceptions.RuntimeException <|-- com.services.ms.product.product_service.exceptions.CategoryNotFoundException
+com.services.ms.product.product_service.exceptions.RuntimeException <|-- com.services.ms.product.product_service.exceptions.ProductNotFoundException
+com.services.ms.product.product_service.service.ProductService <|.. com.services.ms.product.product_service.service.ProductServiceImpl
+com.services.ms.product.product_service.mapper.ProductMapper <|.. com.services.ms.product.product_service.mapper.ProductMapperImpl
+org.springframework.data.jpa.repository.JpaRepository <|-- com.services.ms.product.product_service.repository.CategoryRepository
+org.springframework.data.jpa.repository.JpaRepository <|-- com.services.ms.product.product_service.repository.ProductRepository
+@enduml

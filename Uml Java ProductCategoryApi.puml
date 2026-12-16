@@ -1,0 +1,25 @@
+@startuml
+class com.services.ms.product.product_service.ProductServiceApplicationTests {
+~ void contextLoads()
+}
+
+class com.services.ms.product.product_service.ProductServiceApplication {
++ {static} void main(String[])
+}
+
+class com.services.ms.product.product_service.model.entity.Product {
+- Long id
+- String name
+- String description
+- BigDecimal price
+- Category category
+- Boolean status
+}
+
+class com.services.ms.product.product_service.model.entity.Category {
+- Long id
+- String name
+- String description
+}
+
+@enduml
